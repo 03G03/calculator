@@ -32,6 +32,17 @@ const resetVariable = function () {
     operator = "";
 }
 
+const calculate = function () {
+    console.log(`BEFORE OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
+
+    result = operate(+firstNumber, operator, +secondNumber);
+    // if (result) {
+    //     result = result.toFixed();
+    // }
+    console.log("result is " + result + " " + typeof (result));
+    display.textContent = result;
+}
+
 const sectionCalculator = document.querySelector(".section-calculator");
 const display = document.querySelector("#display-box");
 let btnclick = document.querySelector("#buttons");
@@ -45,9 +56,7 @@ let result = "";
 
 btnclick.addEventListener('click', (event) => {
     let btnValue = event.target.innerText;
-
     console.log(btnValue + " clicked!");
-
     display.textContent += btnValue;
 
     if (operator === "" && regex.test(btnValue)) {
@@ -70,16 +79,19 @@ btnclick.addEventListener('click', (event) => {
         btnValue === "-" ||
         btnValue === "x" ||
         btnValue === ":") {
-        operator = btnValue;
 
+        if (operator !== "" && secondNumber !== "") {
+            calculate();
+            resetVariable();
+            firstNumber = result;
+            console.log(`2 AFTER OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
+            display.textContent += btnValue;
+        }
+
+        operator = btnValue;
         console.log("operator is " + operator);
     } else if (btnValue === "=") {
-
-        console.log(`BEFORE OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
-
-        result = operate(+firstNumber, operator, +secondNumber);
-        console.log("result is " + result);
-        display.textContent = result;
+        calculate();
         resetVariable();
         firstNumber = result;
 
