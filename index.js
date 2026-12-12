@@ -39,6 +39,7 @@ const calculate = function () {
     // if (result) {
     //     result = result.toFixed();
     // }
+    if (isNaN(result)) result = "";
     console.log("result is " + result + " " + typeof (result));
     display.textContent = result;
 }
@@ -60,6 +61,10 @@ btnclick.addEventListener('click', (event) => {
     display.textContent += btnValue;
 
     if (operator === "" && regex.test(btnValue)) {
+        if (result !== "" && regex.test(btnValue)) {
+            firstNumber = "";
+            display.textContent = btnValue;
+        }
         firstNumber += btnValue;
 
         console.log("firstnumber is " + firstNumber);
