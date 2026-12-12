@@ -34,7 +34,10 @@ const resetVariable = function () {
 
 const calculate = function () {
     console.log(`BEFORE OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
-
+    if (operator === ":" && secondNumber === "0"){
+        display.textContent = "ERROR";
+        return result = "ERROR";
+    }
     result = operate(+firstNumber, operator, +secondNumber);
     // if (result) {
     //     result = result.toFixed();
