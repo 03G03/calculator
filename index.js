@@ -47,6 +47,13 @@ const calculate = function () {
     display.textContent = result;
 }
 
+const deleteDotDisplay = function () {
+    let displayText = display.textContent.split("");
+    displayText.splice(-1, 1);
+    let updated_displayText = displayText.join("");
+    display.textContent = updated_displayText;
+}
+
 const sectionCalculator = document.querySelector(".section-calculator");
 const display = document.querySelector("#display-box");
 let btnclick = document.querySelector("#buttons");
@@ -63,7 +70,12 @@ btnclick.addEventListener('click', (event) => {
     console.log(btnValue + " clicked!");
     display.textContent += btnValue;
 
+    //decide first or second Number
     if (operator === "" && regex.test(btnValue)) {
+        if (btnValue === "." && firstNumber.includes(".")) {
+            btnValue = "";
+            deleteDotDisplay();
+        };
         if (result !== "") {
             firstNumber = "";
             display.textContent = btnValue;
@@ -72,11 +84,16 @@ btnclick.addEventListener('click', (event) => {
 
         console.log("firstnumber is " + firstNumber);
     } else if (operator !== "" && regex.test(btnValue)) {
+        if (btnValue === "." && secondNumber.includes(".")) {
+            btnValue = "";
+            deleteDotDisplay();
+        };
         secondNumber += btnValue;
 
         console.log("secondnumber is " + secondNumber);
     };
 
+    //button click
     if (btnValue === "clear") {
         resetVariable();
         display.textContent = "";
