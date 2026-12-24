@@ -34,7 +34,7 @@ const resetVariable = function () {
 
 const calculate = function () {
     console.log(`BEFORE OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
-    if (operator === ":" && secondNumber === "0"){
+    if (operator === ":" && secondNumber === "0") {
         display.textContent = "ERROR";
         return result = "ERROR";
     }
@@ -64,7 +64,7 @@ btnclick.addEventListener('click', (event) => {
     display.textContent += btnValue;
 
     if (operator === "" && regex.test(btnValue)) {
-        if (result !== "" && regex.test(btnValue)) {
+        if (result !== "") {
             firstNumber = "";
             display.textContent = btnValue;
         }
@@ -88,12 +88,20 @@ btnclick.addEventListener('click', (event) => {
         btnValue === "x" ||
         btnValue === ":") {
 
-        if (operator !== "" && secondNumber !== "") {
-            calculate();
-            resetVariable();
-            firstNumber = result;
-            console.log(`2 AFTER OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
-            display.textContent += btnValue;
+        if (operator !== "") {
+            if (secondNumber !== "") {
+                calculate();
+                resetVariable();
+                firstNumber = result;
+                console.log(`2 AFTER OPERATE(): first (${firstNumber}) operator (${operator}) second(${secondNumber})`);
+                display.textContent += btnValue;
+            } else if (secondNumber === "") {
+                //take textContent => split => delete => merge => display
+                let displayText = display.textContent.split("");
+                displayText.splice(-2, 1);
+                let updated_displayText = displayText.join("");
+                display.textContent = updated_displayText;
+            }
         }
 
         operator = btnValue;
