@@ -79,6 +79,7 @@ btnclick.addEventListener('click', (event) => {
         if (result !== "") {
             firstNumber = "";
             display.textContent = btnValue;
+            result = "";
         }
         firstNumber += btnValue;
 
