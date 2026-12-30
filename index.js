@@ -39,9 +39,10 @@ const calculate = function () {
         return result = "ERROR";
     }
     result = operate(+firstNumber, operator, +secondNumber);
-    // if (result) {
-    //     result = result.toFixed();
-    // }
+    let string = String(result);
+    if (string.includes(".")) {
+        result = roundingDecimal(string);
+    };
     if (isNaN(result)) result = "";
     console.log("result is " + result + " " + typeof (result));
     display.textContent = result;
@@ -52,6 +53,19 @@ const deleteDotDisplay = function () {
     displayText.splice(-1, 1);
     let updated_displayText = displayText.join("");
     display.textContent = updated_displayText;
+}
+
+function roundingDecimal(decimalNum) {
+    let maxDecimal = 8;
+    let checkDecimal = decimalNum.split(".");
+    console.log(`decimalNum = ${decimalNum} ${typeof(decimalNum)} and checkDecimal = ${checkDecimal}`);
+    let afterComma = checkDecimal[1].split("");
+    console.log(`afterComma = ${afterComma}`);
+    if (afterComma.length < 8) {
+        return decimalNum;
+    } else if (afterComma.length >= 8) {
+        return Number(decimalNum).toFixed(8);
+    };
 }
 
 const sectionCalculator = document.querySelector(".section-calculator");
